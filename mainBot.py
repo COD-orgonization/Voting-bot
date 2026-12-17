@@ -36,9 +36,9 @@ async def cmd_start(message: types.Message):
     menu_keyboard = await create_menu_keyboard()
     db.add_user(message.from_user.id)
 
-    welcome_text = """👋 Добро пожаловать в голосование за звание принца и принцессы бала!:
+    welcome_text = """👋 Дорогии участники! Предлогаю Вам принять участи в голосовании за звание принца и принцессы бала:
         <b>📋 Основные функции бота:</b>
-        1. 📝 Пройдите регистрацию, чтобы участвовать в конкурсе за звание принца или принцессы балл
+        1. 📝 Пройдите регистрацию, чтобы участвовать в конкурсе за звание принца или принцессы бала
         2. 🗳️ Голосуйте за участников, когда начнется голосование
         3. 🔄 Используйте /reset_my_votes чтобы изменить свой выбор
 
@@ -296,7 +296,7 @@ async def stop_voting(message: types.Message):
 async def reset_my_votes(message: types.Message):
     """Сбрасывает голоса текущего пользователя"""
     db.reset_user_votes(message.from_user.id)
-    await message.answer("✅ Ваши голоса успешно сброшены!")
+    await message.answer("✅ Ваши голоса успешно аннулированы!")
 
 @dp.message(Command("delete_my_account"))
 async def delete_my_account(message: types.Message):

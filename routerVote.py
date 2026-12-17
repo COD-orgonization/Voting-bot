@@ -52,10 +52,10 @@ async def vote_start(message: types.Message):
     
     # Добавляем кнопки для голосования
     if not has_voted_for_prince:
-        keyboard_buttons.append([InlineKeyboardButton(text="👑 За принцев (Мужчины)", callback_data="vote_prince")])
+        keyboard_buttons.append([InlineKeyboardButton(text="👑 За принца", callback_data="vote_prince")])
     
     if not has_voted_for_princess:
-        keyboard_buttons.append([InlineKeyboardButton(text="👸 За принцесс (Девушки)", callback_data="vote_princess")])
+        keyboard_buttons.append([InlineKeyboardButton(text="👸 За принцессу", callback_data="vote_princess")])
     
     keyboard = InlineKeyboardMarkup(inline_keyboard=keyboard_buttons)
     
@@ -77,10 +77,10 @@ async def back_to_voting_menu(callback: types.CallbackQuery):
     keyboard_buttons = []
     
     if not has_voted_for_prince:
-        keyboard_buttons.append([InlineKeyboardButton(text="👑 За принцев (Мужчины)", callback_data="vote_prince")])
+        keyboard_buttons.append([InlineKeyboardButton(text="👑 За принца", callback_data="vote_prince")])
     
     if not has_voted_for_princess:
-        keyboard_buttons.append([InlineKeyboardButton(text="👸 За принцесс (Девушки)", callback_data="vote_princess")])
+        keyboard_buttons.append([InlineKeyboardButton(text="👸 За принцессу", callback_data="vote_princess")])
     
     keyboard = InlineKeyboardMarkup(inline_keyboard=keyboard_buttons)
     
