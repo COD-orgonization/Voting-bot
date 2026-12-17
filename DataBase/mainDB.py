@@ -336,4 +336,7 @@ class UserDB:
         """Закрытие соединения с БД"""
         self.connection.close()
 
-db = UserDB()
+try:
+    db = UserDB()
+except Exception as e:
+    print(e)
