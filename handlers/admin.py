@@ -2,9 +2,9 @@ from aiogram import Router, F, types
 from aiogram.filters import Command
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-from db import UserDB
-from services import VotingService, VOTES
-from keyboards import main_menu
+from DataBase.mainDB import UserDB
+from core.services import VotingService, VOTES
+from core.keyboards import main_menu
 
 def build(db: UserDB, bot) -> Router:
     router = Router()

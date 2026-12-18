@@ -3,7 +3,7 @@ from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
 
 from DataBase.confing import TOKEN
-from DataBase.mainDB import db               # ваш существующий экземпляр
+from DataBase.mainDB import db
 from core.services import VotingService
 from core.keyboards import main_menu
 from handlers import registration, voting, admin

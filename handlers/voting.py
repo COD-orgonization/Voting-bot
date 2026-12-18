@@ -1,9 +1,9 @@
 from aiogram import Router, F, types
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-from db import UserDB
-from services import VotingService, VoteType, PRINCE, PRINCESS, VOTES
-from keyboards import voting_hub, candidates_list, candidate_details
+from DataBase.mainDB import UserDB
+from core.services import VotingService, VoteType, PRINCE, PRINCESS, VOTES
+from core.keyboards import voting_hub, candidates_list, candidate_details
 
 def _vote_by_key(key: str) -> VoteType:
     return PRINCE if key == "prince" else PRINCESS

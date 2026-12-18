@@ -2,8 +2,8 @@ from aiogram import Router, F, types
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 
-from db import UserDB
-from keyboards import gender_menu
+from DataBase.mainDB import UserDB
+from core.keyboards import gender_menu
 
 class Reg(StatesGroup):
     fio = State(); description = State(); gender = State(); photo = State()

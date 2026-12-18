@@ -1,6 +1,6 @@
 from aiogram.types import (ReplyKeyboardMarkup, KeyboardButton,
                            InlineKeyboardMarkup, InlineKeyboardButton)
-from services import VoteType, VOTES
+from core.services import VoteType, VOTES
 
 def main_menu(voting_enabled: bool) -> ReplyKeyboardMarkup:
     rows = [[KeyboardButton(text="📝 Регистрация")]]
