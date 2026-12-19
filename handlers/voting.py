@@ -12,6 +12,16 @@ def build(db: UserDB) -> Router:
     router = Router()
     svc = VotingService(db)
 
+    async def _require_registered(c: types.CallbackQuery) -> bool:
+        """Проверка регистрации для callback-хендлеров.
+        Возвращает True, если пользователь зарегистрирован.
+        Иначе отвечает alert'ом и возвращает False."""
+        if not svc.is_registered(c.from_user.id):
+            await c.answer("❌ Сначала зарегистрируйтесь! Нажмите «📝 Регистрация».",
+                           show_alert=True)
+            return False
+        return True
+
     async def _hub(user_id: int, send):
         if svc.all_voted(user_id):
             u = db.get_user(user_id)
@@ -36,12 +46,16 @@ def build(db: UserDB) -> Router:
 
     @router.callback_query(F.data == "back_to_voting_menu")
     async def back(c: types.CallbackQuery):
+        if not await _require_registered(c):
+            return
         await c.message.delete()
         await _hub(c.from_user.id, lambda t, kb=None: c.message.answer(t, reply_markup=kb))
         await c.answer()
 
     @router.callback_query(F.data.in_({"vote_prince", "vote_princess"}))
     async def list_candidates(c: types.CallbackQuery):
+        if not await _require_registered(c):
+            return
         vote = _vote_by_key(c.data.split("_")[1])
         if svc.has_voted(c.from_user.id, vote):
             return await c.answer(f"❌ Вы уже проголосовали за {vote.title.lower()}!", show_alert=True)
@@ -55,6 +69,8 @@ def build(db: UserDB) -> Router:
 
     @router.callback_query(F.data.regexp(r"^show_(prince|princess)_\d+$"))
     async def show_details(c: types.CallbackQuery):
+        if not await _require_registered(c):
+            return
         _, key, uid = c.data.split("_")
         vote = _vote_by_key(key)
         target = db.get_user(int(uid))
@@ -71,6 +87,8 @@ def build(db: UserDB) -> Router:
 
     @router.callback_query(F.data.regexp(r"^vote_(prince|princess)_\d+$"))
     async def do_vote(c: types.CallbackQuery):
+        if not await _require_registered(c):
+            return
         _, key, uid = c.data.split("_")
         vote = _vote_by_key(key)
         target_id = int(uid)
