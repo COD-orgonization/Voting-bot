@@ -1,12 +1,28 @@
 from aiogram import Router, F, types
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
+import re
 
 from DataBase.mainDB import UserDB
 from core.keyboards import gender_menu
 
 class Reg(StatesGroup):
     fio = State(); description = State(); gender = State(); photo = State()
+
+# Разрешённые символы для ФИО: буквы (кириллица/латиница), пробел, дефис
+FIO_PATTERN = re.compile(r"^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\s\-]{1,98}$")
+MAX_FIO_LEN = 100
+
+def _is_valid_fio(text: str) -> bool:
+    text = text.strip()
+    if not text or len(text) > MAX_FIO_LEN:
+        return False
+    if text.startswith("/"):
+        return False
+    if not FIO_PATTERN.match(text):
+        return False
+    return True
+
 
 def build(db: UserDB) -> Router:
     router = Router()
@@ -17,12 +33,19 @@ def build(db: UserDB) -> Router:
         u = db.get_user(m.from_user.id)
         if u and u.get("fio"):
             return await m.answer(f"✅ Вы уже зарегистрированы как: {u['fio']}")
-        await m.answer("Введите ваше ФИО:")
+        await m.answer("Введите ваше ФИО (только буквы, пробелы и дефис):")
         await state.set_state(Reg.fio)
 
     @router.message(Reg.fio)
     async def fio(m: types.Message, state: FSMContext):
-        await state.update_data(fio=m.text)
+        text = (m.text or "").strip()
+        if not _is_valid_fio(text):
+            return await m.answer(
+                "❌ Некорректное ФИО.\n"
+                "Допустимы только буквы (кириллица/латиница), пробелы и дефис.\n"
+                "Команды и спецсимволы запрещены. Попробуйте снова:"
+            )
+        await state.update_data(fio=text)
         await m.answer("Введите описание о себе:")
         await state.set_state(Reg.description)
 
