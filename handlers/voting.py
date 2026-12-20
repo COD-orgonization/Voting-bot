@@ -40,6 +40,8 @@ def build(db: UserDB) -> Router:
 
     @router.message(F.text == "🗳️ Проголосовать")
     async def start(m: types.Message):
+        if not svc.voting_enabled():
+            return await m.answer("⏸️ Голосование ещё не началось. Ожидайте объявления!")
         if not svc.is_registered(m.from_user.id):
             return await m.answer("❌ Сначала зарегистрируйтесь!")
         await _hub(m.from_user.id, lambda t, kb=None: m.answer(t, reply_markup=kb))

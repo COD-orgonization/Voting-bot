@@ -33,7 +33,7 @@ def build(db: UserDB) -> Router:
         u = db.get_user(m.from_user.id)
         if u and u.get("fio"):
             return await m.answer(f"✅ Вы уже зарегистрированы как: {u['fio']}")
-        await m.answer("Введите ваше ФИО (только буквы, пробелы и дефис):")
+        await m.answer("Введите ваше ФИО:")
         await state.set_state(Reg.fio)
 
     @router.message(Reg.fio)
