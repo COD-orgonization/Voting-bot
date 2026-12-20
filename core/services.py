@@ -13,6 +13,7 @@ class VoteType:
 
 PRINCE   = VoteType(True,  "👑", "Принц",     "За принца",     "voted_for_prince",   "from_voice_prince",   "принцев")
 PRINCESS = VoteType(False, "👸", "Принцесса", "За принцессу",  "voted_for_princess", "from_voice_princess", "принцесс")
+VOTES = (PRINCE, PRINCESS)
 
 class VotingService:
     def __init__(self, db: UserDB):
