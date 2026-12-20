@@ -26,7 +26,8 @@ def build_app() -> tuple[Bot, Dispatcher]:
             "<b>📋 Основные функции:</b>\n"
             "1. 📝 Пройдите регистрацию\n"
             "2. 🗳️ Голосуйте за участников\n"
-            "3. 🔄 /reset_my_votes — изменить выбор",
+            "3. 🔄 /reset_my_votes — изменить выбор"
+            "4. 🗑️ /delete_my_account — удалить свой профиль",
             reply_markup=main_menu(svc.voting_enabled()), parse_mode="HTML")
 
     @dp.message(Command("reset_my_votes"))

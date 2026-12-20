@@ -3,9 +3,10 @@ from aiogram.types import (ReplyKeyboardMarkup, KeyboardButton,
 from core.services import VoteType, VOTES
 
 def main_menu(voting_enabled: bool) -> ReplyKeyboardMarkup:
-    rows = [[KeyboardButton(text="📝 Регистрация")]]
-    if voting_enabled:
-        rows.append([KeyboardButton(text="🗳️ Проголосовать")])
+    rows = [
+        [KeyboardButton(text="📝 Регистрация")],
+        [KeyboardButton(text="🗳️ Проголосовать")],
+    ]
     return ReplyKeyboardMarkup(keyboard=rows, resize_keyboard=True)
 
 def gender_menu() -> InlineKeyboardMarkup:
