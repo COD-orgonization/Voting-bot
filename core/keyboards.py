@@ -34,9 +34,9 @@ def candidate_details(target_id: int, vote: VoteType, can_vote: bool) -> InlineK
     rows = []
     if can_vote:
         rows.append([InlineKeyboardButton(
-            text=f"✅ Проголосовать за {vote.title.lower()}",
+            text=f"✅ Проголосовать за {vote.accusative}",
             callback_data=f"vote_{key}_{target_id}")])
-    rows.append([InlineKeyboardButton(text=f"⬅️ К списку {vote.title.lower()}ов",
+    rows.append([InlineKeyboardButton(text=f"⬅️ К списку {vote.plural}",
                                       callback_data=f"vote_{key}")])
     rows.append([InlineKeyboardButton(text="🏠 В меню голосования",
                                       callback_data="back_to_voting_menu")])
