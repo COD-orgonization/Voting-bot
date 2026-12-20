@@ -19,7 +19,7 @@ def build(db: UserDB, bot) -> Router:
 
     @router.message(Command("admin_comand_delete_user"))
     async def delete_start(m: types.Message):
-        users = db.get_regestration_users()
+        users = db.get_registration_users()
         if not users:
             return await m.answer("❌ Нет пользователей для удаления.")
         await m.answer("Выберите пользователя для удаления:", reply_markup=_user_list_kb(users))
@@ -68,7 +68,7 @@ def build(db: UserDB, bot) -> Router:
 
     @router.callback_query(F.data == "delete_back_to_list")
     async def delete_back(c: types.CallbackQuery):
-        users = db.get_regestration_users()
+        users = db.get_registration_users()
         await c.message.delete()
         if not users:
             await c.message.answer("❌ Нет пользователей для удаления.")
@@ -79,7 +79,7 @@ def build(db: UserDB, bot) -> Router:
 
     @router.message(Command("admin_comand_get_state"))
     async def stats(m: types.Message):
-        users = db.get_regestration_users()
+        users = db.get_registration_users()
         if not users:
             return await m.answer("❌ Нет данных для статистики.")
         lines = []
@@ -104,7 +104,7 @@ def build(db: UserDB, bot) -> Router:
     async def _broadcast(text: str):
         for u in db.get_all_id_users():
             try:
-                await bot.send_message(u["id"], text,
+                await bot.send_message(u, text,
                                        reply_markup=main_menu(svc.voting_enabled()))
             except Exception:
                 pass

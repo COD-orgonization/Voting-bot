@@ -106,7 +106,7 @@ class UserDB:
         self.connection.commit()
         return [row[0] for row in rows]
     
-    def get_regestration_users(self, exclude_id: int = None) -> List[Dict[str, Any]]:
+    def get_registration_users(self, exclude_id: int = None) -> List[Dict[str, Any]]:
         """Получение всех пользователей"""
         if exclude_id:
             self.cursor.execute('SELECT * FROM users WHERE id != ? AND fio IS NOT NULL AND fio != ""', (exclude_id,))
