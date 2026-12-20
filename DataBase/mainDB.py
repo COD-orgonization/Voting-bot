@@ -96,8 +96,17 @@ class UserDB:
                 "vote_count": row[9]
             }
         return None
+
+    def get_all_id_users(self, exclude_id: int = None) -> List[Dict[str, Any]]:
+        if exclude_id is not None:
+            self.cursor.execute('SELECT * FROM users WHERE id != ?', (exclude_id,))
+        else:
+            self.cursor.execute('SELECT id FROM users')
+        rows = self.cursor.fetchall()
+        self.connection.commit()
+        return [row[0] for row in rows]
     
-    def get_all_users(self, exclude_id: int = None) -> List[Dict[str, Any]]:
+    def get_regestration_users(self, exclude_id: int = None) -> List[Dict[str, Any]]:
         """Получение всех пользователей"""
         if exclude_id:
             self.cursor.execute('SELECT * FROM users WHERE id != ? AND fio IS NOT NULL AND fio != ""', (exclude_id,))
