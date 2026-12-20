@@ -57,7 +57,7 @@ def build(db: UserDB) -> Router:
 
     @router.callback_query(Reg.gender, F.data.startswith("gender_"))
     async def gender(c: types.CallbackQuery, state: FSMContext):
-        await state.update_data(gender=c.data.endswith("male"))
+        await state.update_data(gender=(c.data == "gender_male"))
         await c.message.edit_text("Отправьте вашу фотографию:")
         await state.set_state(Reg.photo)
         await c.answer()

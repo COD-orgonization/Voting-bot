@@ -97,7 +97,7 @@ def build(db: UserDB) -> Router:
         if not svc.vote(c.from_user.id, target_id, vote):
             return await c.answer("❌ Не удалось проголосовать.", show_alert=True)
         target = db.get_user(target_id)
-        caption = (f"✅ Вы успешно проголосовали за {vote.title.lower()} "
+        caption = (f"✅ Вы успешно проголосовали за {vote.accusative} "
                    f"<b>{target['fio']}</b>!\n\n"
                    f"{vote.icon} <b>{vote.title}: {target['fio']}</b>\n\n"
                    f"📝 <b>О себе:</b>\n{target['description']}\n\n"

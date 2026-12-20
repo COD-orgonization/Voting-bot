@@ -9,10 +9,11 @@ class VoteType:
     button: str
     flag: str
     source: str
-    plural: str          # ← новая форма
+    plural: str
+    accusative: str 
 
-PRINCE   = VoteType(True,  "👑", "Принц",     "За принца",     "voted_for_prince",   "from_voice_prince",   "принцев")
-PRINCESS = VoteType(False, "👸", "Принцесса", "За принцессу",  "voted_for_princess", "from_voice_princess", "принцесс")
+PRINCE   = VoteType(True,  "👑", "Принц",     "За принца",     "voted_for_prince",   "from_voice_prince",   "принцев", "принца")
+PRINCESS = VoteType(False, "👸", "Принцесса", "За принцессу",  "voted_for_princess", "from_voice_princess", "принцесс", "принцессу")
 VOTES = (PRINCE, PRINCESS)
 
 class VotingService:
