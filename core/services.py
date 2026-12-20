@@ -7,12 +7,12 @@ class VoteType:
     icon: str
     title: str
     button: str
-    flag: str          # имя флага voted_for_*
-    source: str        # имя поля from_voice_*
+    flag: str
+    source: str
+    plural: str          # ← новая форма
 
-PRINCE   = VoteType(True,  "👑", "Принц",     "За принца",     "voted_for_prince",   "from_voice_prince")
-PRINCESS = VoteType(False, "👸", "Принцесса", "За принцессу",  "voted_for_princess", "from_voice_princess")
-VOTES = (PRINCE, PRINCESS)
+PRINCE   = VoteType(True,  "👑", "Принц",     "За принца",     "voted_for_prince",   "from_voice_prince",   "принцев")
+PRINCESS = VoteType(False, "👸", "Принцесса", "За принцессу",  "voted_for_princess", "from_voice_princess", "принцесс")
 
 class VotingService:
     def __init__(self, db: UserDB):

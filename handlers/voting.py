@@ -63,7 +63,7 @@ def build(db: UserDB) -> Router:
             return await c.answer(f"❌ Вы уже проголосовали за {vote.title.lower()}!", show_alert=True)
         cands = svc.candidates(c.from_user.id, vote)
         if not cands:
-            return await c.answer(f"❌ Пока нет участников-{vote.title.lower()}ов!", show_alert=True)
+            return await c.answer(f"❌ Пока нет участников-{v.plural}!", show_alert=True)
         await c.message.delete()
         await c.message.answer(f"Выберите {vote.title.lower()} для просмотра:",
                                reply_markup=candidates_list(cands, vote))

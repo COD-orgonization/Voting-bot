@@ -92,7 +92,7 @@ def build(db: UserDB, bot) -> Router:
                     crown = v.icon if i == 1 and u["vote_count"] > 0 else "👤"
                     lines.append(f"{i}. {crown} <b>{u['fio']}</b>: {u['vote_count']} голосов")
             else:
-                lines.append(f"❌ Нет зарегистрированных {v.title.lower()}ов")
+                lines.append(f"❌ Нет зарегистрированных {v.plural}")
         lines.append(f"\n📊 <b>ОБЩАЯ СТАТИСТИКА:</b>\n👥 Всего участников: {len(users)}")
         await m.answer("\n".join(lines), parse_mode="HTML")
 
